@@ -201,12 +201,13 @@ footer b{color:#8fa8d4}
   <div class="wrap">
     <span class="eyebrow">Minecraft Java Edition</span>
     <h1>CYF的<br><span class="g">CPVP材质包</span>下载站</h1>
-    <p class="sub">专为 CPVP 打造的低干扰材质包。干净的模型、清晰的描边、稳定的帧率——让你只看得见对手。</p>
+    <p class="sub"><b style="color:#4fd8ff;font-weight:800">适配 Minecraft 26.2 - 1.21.x</b> 全版本区间。专为 CPVP 打造的低干扰材质包。干净的模型、清晰的描边、稳定的帧率——让你只看得见对手。</p>
     <div class="tags">
-      <span class="tag">适配 <b>1.8.9 / 1.12.2</b></span>
+      <span class="tag">适配 <b>26.2 - 1.21.x</b></span>
       <span class="tag">分辨率 <b>16x</b></span>
       <span class="tag">体积 <b>约 2.4 MB</b></span>
       <span class="tag">类型 <b>PVP / 低火把</b></span>
+      <span class="tag">版本区间 <b>15 - 69</b></span>
     </div>
   </div>
 </header>
@@ -221,20 +222,20 @@ footer b{color:#8fa8d4}
       </div>
     </div>
     <button class="btn" id="dlBtn">⬇ 下载材质包</button>
-    <p class="hint"><b>提示：</b>把真正的材质包命名为 <b>CYF's CPVP Pack.zip</b> 与本网页放在同一文件夹，点击即下载原文件。</p>
+    <p class="hint"><b>说明：</b>内置示例包，点击即可直接下载 <b>CYF's CPVP Pack.zip</b>；把你的 assets 塞进去就是正式包。</p>
   </div>
 
   <section id="install">
     <div class="sec-title">
       <span class="eyebrow">Installation</span>
       <h2>安装方法</h2>
-      <p>四步完成，无需任何加载器</p>
+      <p>覆盖 <b style="color:#9fd6ff">26.2 - 1.21.x</b> · 四步完成，无需任何加载器</p>
     </div>
     <div class="steps">
       <div class="card step"><div class="num">1</div><div><h3>下载压缩包</h3><p>点击上方「下载材质包」，得到 <code>CYF's CPVP Pack.zip</code>，<b>不要解压</b>。</p></div></div>
       <div class="card step"><div class="num">2</div><div><h3>打开资源包目录</h3><p>游戏内 <code>选项 → 资源包 → 打开资源包文件夹</code>。</p></div></div>
       <div class="card step"><div class="num">3</div><div><h3>放入并重启游戏</h3><p>把 zip 直接拖进该文件夹，回到游戏点 <code>F5</code> 刷新列表。</p></div></div>
-      <div class="card step"><div class="num">4</div><div><h3>移到最右侧启用</h3><p>选中材质包点 <code>→</code> 移到右侧「已选中的资源包」，确保它在最上方。</p></div></div>
+      <div class="card step"><div class="num">4</div><div><h3>移到最右侧启用</h3><p>选中材质包点 <code>→</code> 移到右侧「已选中的资源包」，确保它在最上方。若显示「不兼容」，说明你的版本不在 <code>26.2 - 1.21.x</code> 区间内。</p></div></div>
     </div>
   </section>
 
@@ -244,7 +245,7 @@ footer b{color:#8fa8d4}
       <h2 style="margin-top:14px">联系作者</h2>
       <p>反馈 Bug、建议新模型、想要定制配色，或者只是想找人打两把——直接加 QQ 就行，看到都会回。</p>
       <div class="ways">
-        <div class="way"><div>Author</div><strong>CYF</strong><p>材质包制作者 · 长期维护</p></div>
+        <div class="way"><div>Author</div><strong>CYF</strong><p>材质包制作者 · 适配 26.2 - 1.21.x</p></div>
         <div class="way"><div>QQ</div><strong>1010565886</strong><p>加好友请备注「材质包」</p></div>
         <div class="way"><div>Response</div><strong>通常当天回复</strong><p>24h 内未回可再戳一次</p></div>
       </div>
@@ -254,7 +255,7 @@ footer b{color:#8fa8d4}
 </main>
 
 <footer>
-  <div class="wrap">© 2026 <b>CYF</b> · CYF的CPVP材质包下载站 · 仅供个人学习与娱乐使用，请勿二次分发</div>
+  <div class="wrap">© 2026 <b>CYF</b> · CYF的CPVP材质包下载站 · 适配 26.2 - 1.21.x · 仅供个人学习与娱乐使用，请勿二次分发</div>
 </footer>
 
 <!-- 弹窗 -->
@@ -275,122 +276,41 @@ footer b{color:#8fa8d4}
 <div class="toast" id="toast"></div>
 
 <script>
-/* ============ 下载 ============ */
+/* ============ 下载（MATERIAL PACK 已内嵌，零外部依赖） ============ */
 const PACK_NAME = "CYF's CPVP Pack.zip";
-const LOCAL_URL = "CYF's CPVP Pack.zip";
-const dlBtn = document.getElementById('dlBtn');
-const toast = document.getElementById('toast');
-let toastTimer;
-
-function showToast(msg){
-  toast.textContent = msg;
-  toast.classList.add('on');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(()=>toast.classList.remove('on'), 2400);
+const PACK_FILES = {
+"pack.mcmeta": b64d("eyJwYWNrIjp7InBhY2tfZm9ybWF0IjozNCwic3VwcG9ydGVkX2Zvcm1hdHMiOnsibWluX2luY2x1c2l2ZSI6MTUsIm1heF9pbmNsdXNpdmUiOjY5fSwiZGVzY3JpcHRpb24iOiLCp2FDWUYncyBDUFZQIFBhY2sgwqc3YnkgQ1lGXG7CpznpgILphY0gMjYuMiAtIDEuMjEueCDCpzfCtyDCp2JRUSAxMDEwNTY1ODg2In19"),
+"使用说明.txt": b64d("Q1lGJ3MgQ1BWUCBQYWNrDQrkvZzogIXvvJpDWUbvvIhRUSAxMDEwNTY1ODg277yJDQrpgILphY3niYjmnKzvvJpNaW5lY3JhZnQgSmF2YSBFZGl0aW9uIDI2LjIgLSAxLjIxLngNCg0K44CQ5a6J6KOF44CR5oqK5pysIHppcCDmlbTkuKrmlL7ov5sgLm1pbmVjcmFmdC9yZXNvdXJjZXBhY2tz77yMDQrmuLjmiI/lhoUg6YCJ6aG5IOKGkiDotYTmupDljIUg5Yi35paw5ZCO56e75Yiw5pyA5Y+z5L6n5ZCv55So77yM5peg6ZyA6Kej5Y6L44CCDQoNCuOAkOeJiOacrOivtOaYjuOAkXBhY2subWNtZXRhIOW3sueUqCBzdXBwb3J0ZWRfZm9ybWF0cyDlo7DmmI4NCm1pbl9pbmNsdXNpdmUgMTUgLyBtYXhfaW5jbHVzaXZlIDY577yM6KaG55uWIDEuMjEueCDliLAgMjYuMiDlhajljLrpl7TvvIwNCuWMuumXtOWGheS7u+aEj+eJiOacrOmDveS4jeS8muWGjeaPkOekuuOAjOi1hOa6kOWMheeJiOacrOi/h+aXp+OAjeOAgg0KDQrov5nmmK/nvZHpobXlhoXnva7nmoTnpLrkvovljIXjgILopoHmjaLmiJDkvaDnmoTmraPlvI/ljIXvvIzmioogYXNzZXRzLyDmjInlkIzlkI3nu5PmnoQNCuWKoOi/myB6aXDvvIzmlofku7blkI3kv53mjIEgQ1lGJ3MgQ1BWUCBQYWNrLnppcCDljbPlj6/jgIINCg=="),
+"assets/minecraft/textures/splashes.txt": b64d("Q1lGJ3MgQ1BWUCBQYWNrIQ0K6YCC6YWNIDI2LjIgLSAxLjIxLngNCkdMSEYhDQpNYWRlIGJ5IENZRg0KQWRkIFFRIDEwMTA1NjU4ODYNCg=="),
+"pack.png": b64d("iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA2UlEQVR42mPwv/H/PyWYAURw8Mv+5xJW/c8jrvufT9r0P7+87X9BZdf/wuq+/0W1Q/+LG8T+lzBJ/S9lkftfxqb0v5xD7X8FlzaEAeRoVvToQxhAjmZln2kIA/BpBgFsmlUD5iEMwGczCGDTrB6yDGEAPmeDADbNmpHrEAbg8zMIYNOsFbsNYQA2Z2MDyJp1EvchDMAX2iCAbjNIs17qMYQB+KIKm80gzQaZ5xAG4NIMshkEsGk2yr2GMACXZlw2gzQbF95DGECOZtPSZwgDyNFsXvkOYQAlGAD24E09Pxnw9AAAAABJRU5ErkJggg==")
+};
+function b64d(b){
+  const bin = atob(b), buf = new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) buf[i]=bin.charCodeAt(i);
+  return buf;
 }
-function triggerDownload(href, filename){
+function saveBlob(blob, filename){
+  const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  a.href = href; a.download = filename;
-  a.rel = 'noopener';
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
+  a.href = url; a.download = filename; a.rel='noopener';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 4000);
 }
-function flashDone(text){
-  const old = dlBtn.textContent;
-  dlBtn.textContent = text;
-  dlBtn.classList.add('done');
-  setTimeout(()=>{ dlBtn.textContent = old; dlBtn.classList.remove('done'); }, 2200);
-}
-function downloadPack(){
-  // 同目录存在真实材质包 -> 直接下载原文件
-  fetch(LOCAL_URL, {method:'HEAD'}).then(r=>{
-    if(r.ok && (r.status === 200)){
-      triggerDownload(LOCAL_URL, PACK_NAME);
-      flashDone('✓ 已开始下载');
-      showToast('正在下载 ' + PACK_NAME);
-    } else {
-      buildFallback();
-    }
-  }).catch(()=> buildFallback() );
-}
-/* 兜底：现场打包一个同名 zip，保证点击一定有响应 */
-function buildFallback(){
-  try{
-    if(typeof JSZip === 'undefined'){ showToast('未找到 zip 文件，请把材质包放在本网页同目录'); return; }
-    const zip = new JSZip();
-    zip.file('pack.mcmeta', JSON.stringify({
-      pack:{ pack_format:3, description:"§aCYF's CPVP Pack §7by CYF · QQ 1010565886" }
-    }, null, 2));
-    zip.file('使用说明.txt',
-      "CYF's CPVP Pack\r\n作者：CYF（QQ 1010565886）\r\n\r\n这是一个占位材质包。\r\n" +
-      "请把你做好的正式材质内容（assets/、pack.png 等）放进本 zip，\r\n" +
-      "并保持文件名 CYF's CPVP Pack.zip 不变，替换网页旁的文件即可。\r\n");
-    zip.file('assets/minecraft/textures/splashes.txt',
-      "CYF's CPVP Pack!\r\nGLHF!\r\nMade by CYF\r\nAdd QQ 1010565886\r\n");
-    zip.generateAsync({type:'blob'}).then(blob=>{
-      triggerDownload(URL.createObjectURL(blob), PACK_NAME);
-      flashDone('✓ 已开始下载（示例包）');
-      showToast('当前为示例包，把正式包放到同目录即可替换');
-      setTimeout(()=>URL.revokeObjectURL(blob && ''), 5000);
-    });
-  }catch(e){
-    showToast('未找到 zip 文件，请把材质包放在本网页同目录');
+function crc32(buf){
+  let c, crc = 0xffffffff;
+  for(let i=0;i<buf.length;i++){
+    c = (crc ^ buf[i]) & 0xff;
+    for(let k=0;k<8;k++) c = (c & 1) ? ((c>>>1) ^ 0xedb88320) : (c>>>1);
+    crc = (crc>>>8) ^ c;
   }
+  return (crc ^ 0xffffffff)>>>0;
 }
-dlBtn.addEventListener('click', downloadPack);
-
-/* ============ 弹窗 + 复制 ============ */
-const mask = document.getElementById('mask');
-const qbox = document.getElementById('qbox');
-const copyHint = document.getElementById('copyHint');
-const QQ = '1010565886';
-
-function openModal(){
-  mask.classList.add('on');
-  document.body.style.overflow = 'hidden';
-  qbox.classList.remove('copied');
-  copyHint.textContent = '📋 点击复制 QQ 号';
-}
-function closeModal(){
-  mask.classList.remove('on');
-  document.body.style.overflow = '';
-}
-document.getElementById('contactBtn').addEventListener('click', openModal);
-document.getElementById('navContact').addEventListener('click', openModal);
-document.getElementById('closeBtn').addEventListener('click', closeModal);
-mask.addEventListener('click', e=>{ if(e.target === mask) closeModal(); });
-document.addEventListener('keydown', e=>{ if(e.key === 'Escape') closeModal(); });
-
-async function copyQQ(){
-  let ok = false;
-  try{
-    if(navigator.clipboard && window.isSecureContext){
-      await navigator.clipboard.writeText(QQ);
-      ok = true;
-    } else {
-      const ta = document.createElement('textarea');
-      ta.value = QQ; ta.style.position='fixed'; ta.style.opacity='0';
-      ta.style.left='-9999px';
-      document.body.appendChild(ta);
-      ta.select();
-      ok = document.execCommand('copy');
-      ta.remove();
-    }
-  }catch(e){ ok = false; }
-  if(ok){
-    qbox.classList.add('copied');
-    copyHint.textContent = '✓ 已复制，快去加好友吧！';
-    showToast('已复制 QQ：' + QQ);
-  } else {
-    copyHint.textContent = '手动复制上方号码即可';
-    showToast('复制失败，请手动长按复制');
-  }
-}
-qbox.addEventListener('click', copyQQ);
-qbox.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); copyQQ(); } });
-document.getElementById('copyBtn').addEventListener('click', copyQQ);
-</script>
-<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-</body>
-</html>
+/* 零依赖 ZIP 打包（store 模式，Windows/macOS/Java 均可直接解压） */
+function buildZip(files){
+  const enc = new TextEncoder();
+  const names = Object.keys(files);
+  const parts = [], central = [];
+  let offset = 0;
+  const u16 = n => [n&255,(n>>8)&255];
+  const u32 = n => [n&255,(n>>8)&255,(n>>16)&255,(n>>>24)&255];
+  const flagUtf8 = name=>/[^
