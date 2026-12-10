@@ -5,312 +5,515 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CYF的CPVP材质包下载站</title>
 <style>
-:root{
-  --bg:#05070d;
-  --bg2:#080c16;
-  --panel:rgba(11,17,30,.82);
-  --line:rgba(56,132,255,.22);
-  --line2:rgba(56,132,255,.45);
-  --blue:#3b82ff;
-  --blue-lo:#1b4fd8;
-  --cyan:#4fd8ff;
-  --txt:#e7eefc;
-  --dim:#8496b8;
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #05070d;
+  color: #e2e8f0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
 }
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  background:var(--bg);
-  color:var(--txt);
-  font-family:"HarmonyOS Sans","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
-  line-height:1.75;
-  overflow-x:hidden;
+
+/* 背景效果 */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: 
+    radial-gradient(ellipse 80% 60% at 20% 20%, rgba(59,130,255,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 80% 80%, rgba(79,216,255,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(30,58,138,0.04) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
 }
-/* ===== 背景光效 ===== */
-.bg{position:fixed;inset:0;z-index:-2;background:
-   radial-gradient(1100px 620px at 82% -12%,rgba(59,130,255,.30),transparent 62%),
-   radial-gradient(760px 520px at 8% 8%,rgba(79,216,255,.12),transparent 60%),
-   radial-gradient(900px 700px at 50% 112%,rgba(27,79,216,.22),transparent 65%),
-   linear-gradient(180deg,#05070d 0%,#070b14 55%,#04060b 100%);}
-.grid{position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background-image:linear-gradient(rgba(59,130,255,.055) 1px,transparent 1px),
-                   linear-gradient(90deg,rgba(59,130,255,.055) 1px,transparent 1px);
-  background-size:52px 52px;
-  mask-image:radial-gradient(ellipse 78% 62% at 50% 30%,#000 25%,transparent 100%);
-  -webkit-mask-image:radial-gradient(ellipse 78% 62% at 50% 30%,#000 25%,transparent 100%);}
-.scan{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;
-  background:repeating-linear-gradient(180deg,rgba(255,255,255,.028) 0 1px,transparent 1px 4px);}
 
-/* ===== 导航 ===== */
-nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);
-  background:linear-gradient(180deg,rgba(5,7,13,.94),rgba(5,7,13,.72));
-  border-bottom:1px solid var(--line);}
-.nav-in{max-width:1040px;margin:0 auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.logo{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.5px;font-size:16px}
-.cube{width:30px;height:30px;border-radius:8px;flex:0 0 auto;
-  background:linear-gradient(140deg,var(--cyan),var(--blue) 55%,var(--blue-lo));
-  box-shadow:0 0 18px rgba(59,130,255,.65),inset 0 1px 0 rgba(255,255,255,.45);
-  display:grid;place-items:center;font-size:14px}
-.logo em{font-style:normal;color:var(--cyan)}
-.nav-btn{appearance:none;cursor:pointer;font:inherit;font-size:13.5px;font-weight:700;color:#dbe8ff;
-  padding:9px 18px;border-radius:999px;border:1px solid var(--line2);
-  background:linear-gradient(180deg,rgba(59,130,255,.22),rgba(59,130,255,.07));
-  transition:.22s;white-space:nowrap}
-.nav-btn:hover{color:#fff;border-color:var(--cyan);box-shadow:0 0 20px rgba(79,216,255,.4);transform:translateY(-1px)}
+body::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: linear-gradient(rgba(59,130,255,0.03) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(59,130,255,0.03) 1px, transparent 1px);
+  background-size: 52px 52px;
+  pointer-events: none;
+  z-index: 0;
+}
 
-/* ===== 通用 ===== */
-.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;
-  letter-spacing:2.4px;color:var(--cyan);text-transform:uppercase;
-  padding:6px 14px;border:1px solid var(--line);border-radius:999px;
-  background:rgba(59,130,255,.09)}
-.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cyan);
-  box-shadow:0 0 9px var(--cyan);animation:pulse 1.9s infinite}
-@keyframes pulse{50%{opacity:.28}}
-h1,h2{line-height:1.25;letter-spacing:-.5px}
-.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;
-  backdrop-filter:blur(10px);box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(120,180,255,.09)}
-.card::before{content:"";position:absolute;inset:0;border-radius:18px;pointer-events:none;
-  background:linear-gradient(160deg,rgba(79,216,255,.10),transparent 42%)}
+/* 导航栏 */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(5,7,13,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(59,130,255,0.15);
+  padding: 14px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
 
-/* ===== Hero ===== */
-header{padding:80px 0 66px;text-align:center;position:relative}
-header h1{font-size:clamp(32px,6.4vw,60px);font-weight:900;margin:22px 0 18px}
-header h1 .g{background:linear-gradient(92deg,var(--cyan),#8fc0ff 42%,var(--blue) 78%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 0 26px rgba(59,130,255,.5))}
-header p.sub{color:var(--dim);font-size:clamp(14px,2.3vw,16.5px);max-width:580px;margin:0 auto}
-.tags{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:28px}
-.tag{font-size:12px;font-weight:700;color:#bcd2f5;padding:7px 15px;border-radius:999px;
-  border:1px solid var(--line);background:rgba(10,16,30,.75)}
-.tag b{color:var(--cyan)}
+.logo { display: flex; align-items: center; gap: 10px; }
 
-/* ===== 下载区 ===== */
-.panel{padding:30px;margin-top:14px}
-.dl-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.icon{width:56px;height:56px;flex:0 0 auto;border-radius:14px;display:grid;place-items:center;font-size:26px;
-  background:linear-gradient(140deg,rgba(79,216,255,.22),rgba(59,130,255,.12));
-  border:1px solid var(--line2);box-shadow:0 0 26px rgba(59,130,255,.28) inset}
-.dl-head h2{font-size:20px;font-weight:800}
-.dl-head span{font-size:12.5px;color:var(--dim);font-family:ui-monospace,Menlo,Consolas,monospace}
-.btn{appearance:none;border:0;font:inherit;cursor:pointer;width:100%;margin-top:24px;
-  padding:19px 24px;border-radius:14px;font-size:17px;font-weight:900;letter-spacing:1.4px;color:#fff;
-  background:linear-gradient(96deg,var(--blue-lo),var(--blue) 48%,var(--cyan));
-  background-size:200% 100%;box-shadow:0 14px 40px rgba(59,130,255,.45),inset 0 1px 0 rgba(255,255,255,.35);
-  transition:.26s;position:relative;overflow:hidden}
-.btn:hover{background-position:100% 0;transform:translateY(-2px);box-shadow:0 20px 52px rgba(79,216,255,.55),inset 0 1px 0 rgba(255,255,255,.45)}
-.btn:active{transform:translateY(0) scale(.99)}
-.btn.done{background:linear-gradient(96deg,#0f7a4a,#22b06c);box-shadow:0 14px 40px rgba(34,176,108,.4)}
-.hint{margin-top:14px;text-align:center;font-size:12.5px;color:var(--dim)}
-.hint b{color:#9fd6ff}
+.logo-icon {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, #3b82ff, #1d4ed8);
+  color: #fff;
+  font-size: 20px; font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 8px;
+  box-shadow: 0 0 16px rgba(59,130,255,0.45);
+}
 
-/* ===== 区块 ===== */
-section{padding:74px 0}
-.sec-title{text-align:center;margin-bottom:38px}
-.sec-title h2{font-size:clamp(23px,3.6vw,31px);font-weight:900;margin:14px 0 8px}
-.sec-title p{color:var(--dim);font-size:13.5px}
-.steps{display:grid;gap:14px}
-.step{display:flex;gap:18px;padding:22px 24px;align-items:flex-start}
-.num{width:36px;height:36px;flex:0 0 auto;border-radius:10px;display:grid;place-items:center;
-  font-weight:900;font-size:15px;color:#04101f;
-  background:linear-gradient(140deg,var(--cyan),var(--blue));
-  box-shadow:0 0 18px rgba(59,130,255,.5)}
-.step h3{font-size:15.5px;font-weight:800;margin-bottom:5px}
-.step p{font-size:13.5px;color:var(--dim)}
-.step code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:var(--cyan);
-  background:rgba(59,130,255,.12);padding:2px 7px;border-radius:6px;border:1px solid var(--line)}
+.logo-text { font-size: 16px; font-weight: 700; color: #e2e8f0; }
 
-/* ===== 联系作者 ===== */
-.contact{padding:40px 30px;text-align:center;
-  background:linear-gradient(180deg,rgba(59,130,255,.13),rgba(11,17,30,.85));
-  border-color:var(--line2);box-shadow:0 24px 70px rgba(27,79,216,.35),inset 0 1px 0 rgba(120,190,255,.14)}
-.contact h2{font-size:clamp(22px,3.4vw,29px);font-weight:900}
-.contact>p{color:var(--dim);font-size:13.5px;margin:12px auto 26px;max-width:470px}
-.ways{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-bottom:26px}
-.way{padding:18px;border-radius:14px;border:1px solid var(--line);background:rgba(6,10,20,.6);text-align:left}
-.way div{font-size:11.5px;font-weight:800;letter-spacing:1.6px;color:var(--cyan);text-transform:uppercase}
-.way strong{display:block;font-size:15px;margin-top:6px;font-family:ui-monospace,Menlo,Consolas,monospace}
-.way p{font-size:12.5px;color:var(--dim);margin-top:4px}
-.author-btn{appearance:none;font:inherit;cursor:pointer;color:#fff;font-size:16px;font-weight:900;letter-spacing:1.2px;
-  padding:17px 44px;border-radius:13px;border:1px solid rgba(120,200,255,.55);
-  background:linear-gradient(96deg,var(--blue-lo),var(--blue) 55%,var(--cyan));
-  background-size:200% 100%;box-shadow:0 12px 36px rgba(59,130,255,.5),inset 0 1px 0 rgba(255,255,255,.35);transition:.26s}
-.author-btn:hover{background-position:100% 0;transform:translateY(-2px);box-shadow:0 18px 46px rgba(79,216,255,.6)}
-.author-btn:active{transform:translateY(0) scale(.98)}
+.nav-contact {
+  background: rgba(59,130,255,0.15);
+  border: 1px solid rgba(59,130,255,0.3);
+  color: #93c5fd;
+  padding: 8px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+.nav-contact:hover { background: rgba(59,130,255,0.3); color: #fff; }
 
-footer{border-top:1px solid var(--line);padding:30px 0 46px;text-align:center;
-  color:#5d6f92;font-size:12px}
-footer b{color:#8fa8d4}
+/* 主容器 */
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 60px 24px;
+  position: relative;
+  z-index: 1;
+}
 
-/* ===== 弹窗 ===== */
-.mask{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:24px;
-  background:rgba(2,4,9,.74);backdrop-filter:blur(9px)}
-.mask.on{display:grid;animation:fade .26s ease}
-@keyframes fade{from{opacity:0}}
-.modal{width:100%;max-width:396px;padding:32px 28px 28px;text-align:center;position:relative;
-  border-radius:22px;border:1px solid var(--line2);
-  background:linear-gradient(180deg,rgba(16,24,44,.97),rgba(8,12,22,.98));
-  box-shadow:0 40px 100px rgba(0,0,0,.8),0 0 90px rgba(59,130,255,.28),inset 0 1px 0 rgba(130,195,255,.18);
-  animation:pop .3s cubic-bezier(.2,1.1,.35,1)}
-@keyframes pop{from{transform:translateY(22px) scale(.94);opacity:0}}
-.modal::before{content:"";position:absolute;inset:0;border-radius:22px;pointer-events:none;
-  background:linear-gradient(180deg,rgba(79,216,255,.13),transparent 45%)}
-.x{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:9px;cursor:pointer;
-  border:1px solid var(--line);background:rgba(59,130,255,.1);color:var(--dim);font-size:16px;line-height:1;
-  display:grid;place-items:center;transition:.2s;z-index:2}
-.x:hover{color:#fff;border-color:var(--cyan);background:rgba(79,216,255,.2)}
-.avatar{width:60px;height:60px;margin:0 auto 16px;border-radius:16px;display:grid;place-items:center;
-  font-size:26px;font-weight:900;color:#04101f;
-  background:linear-gradient(140deg,var(--cyan),var(--blue) 60%,var(--blue-lo));
-  box-shadow:0 0 32px rgba(59,130,255,.6),inset 0 1px 0 rgba(255,255,255,.5)}
-.modal h3{font-size:19px;font-weight:900}
-.modal .tip{font-size:12.5px;color:var(--dim);margin-top:7px}
-.qbox{margin:22px 0 8px;padding:18px 12px;border-radius:14px;cursor:pointer;position:relative;
-  border:1px dashed var(--line2);background:rgba(59,130,255,.09);transition:.22s;user-select:none}
-.qbox:hover{border-color:var(--cyan);background:rgba(79,216,255,.15);box-shadow:0 0 30px rgba(59,130,255,.3) inset}
-.qnum{font-size:clamp(30px,8.4vw,43px);font-weight:900;letter-spacing:5px;font-family:ui-monospace,Menlo,Consolas,monospace;
-  background:linear-gradient(92deg,#fff,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
-.copy-hint{font-size:12px;color:var(--cyan);font-weight:700;letter-spacing:1.4px;margin-top:8px}
-.qbox.copied{border-style:solid;border-color:#22b06c;background:rgba(34,176,108,.13)}
-.qbox.copied .qnum{background:linear-gradient(92deg,#fff,#5ee6a0);-webkit-background-clip:text;background-clip:text;color:transparent}
-.qbox.copied .copy-hint{color:#5ee6a0}
-.mbtn{appearance:none;font:inherit;cursor:pointer;width:100%;margin-top:18px;padding:14px;
-  border-radius:12px;font-size:14.5px;font-weight:800;color:#dce9ff;
-  border:1px solid var(--line2);background:rgba(59,130,255,.14);transition:.2s}
-.mbtn:hover{color:#fff;background:rgba(79,216,255,.24);border-color:var(--cyan)}
+/* 首屏 */
+.hero { text-align: center; margin-bottom: 60px; }
 
-/* ===== Toast ===== */
-.toast{position:fixed;left:50%;bottom:38px;z-index:120;transform:translate(-50%,26px);
-  padding:13px 26px;border-radius:999px;font-size:14px;font-weight:700;color:#fff;opacity:0;pointer-events:none;
-  border:1px solid rgba(120,200,255,.5);background:linear-gradient(96deg,rgba(27,79,216,.96),rgba(59,130,255,.96));
-  box-shadow:0 14px 40px rgba(27,79,216,.6);transition:.3s cubic-bezier(.2,1,.3,1)}
-.toast.on{opacity:1;transform:translate(-50%,0)}
+.hero-tag {
+  display: inline-block;
+  background: rgba(59,130,255,0.12);
+  border: 1px solid rgba(59,130,255,0.25);
+  color: #93c5fd;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1.3;
+  margin-bottom: 20px;
+}
+
+.hero h1 .gradient {
+  background: linear-gradient(135deg, #3b82ff, #4fd8ff, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-desc {
+  font-size: 16px;
+  color: #94a3b8;
+  line-height: 1.8;
+  max-width: 600px;
+  margin: 0 auto 28px;
+}
+
+.hero-desc strong { color: #4fd8ff; }
+
+.tags {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.tag {
+  background: rgba(59,130,255,0.08);
+  border: 1px solid rgba(59,130,255,0.2);
+  color: #7dd3fc;
+  padding: 5px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+/* 下载卡片 */
+.download-card {
+  background: rgba(15,23,42,0.6);
+  border: 1px solid rgba(59,130,255,0.2);
+  border-radius: 16px;
+  padding: 32px;
+  margin-bottom: 50px;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(59,130,255,0.05);
+}
+
+.download-card .file-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+.download-card .file-name {
+  font-size: 15px;
+  color: #94a3b8;
+  margin-bottom: 20px;
+}
+
+.download-btn {
+  display: inline-block;
+  background: linear-gradient(135deg, #3b82ff, #4fd8ff);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 14px 40px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s;
+  box-shadow: 0 4px 24px rgba(59,130,255,0.35);
+}
+
+.download-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(59,130,255,0.5);
+}
+
+.download-btn.success {
+  background: linear-gradient(135deg, #22c55e, #4ade80);
+  box-shadow: 0 4px 24px rgba(34,197,94,0.35);
+}
+
+/* 安装方法 */
+.section-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: #e2e8f0;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-title::before {
+  content: '';
+  width: 4px; height: 24px;
+  background: linear-gradient(180deg, #3b82ff, #4fd8ff);
+  border-radius: 2px;
+}
+
+.steps {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 50px;
+}
+
+.step {
+  background: rgba(15,23,42,0.5);
+  border: 1px solid rgba(59,130,255,0.12);
+  border-radius: 12px;
+  padding: 18px 22px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.step-num {
+  width: 28px; height: 28px;
+  background: rgba(59,130,255,0.2);
+  color: #3b82ff;
+  font-weight: 800;
+  font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 6px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.step p { font-size: 14px; color: #94a3b8; line-height: 1.7; }
+.step p strong { color: #e2e8f0; }
+.step code {
+  background: rgba(59,130,255,0.1);
+  border: 1px solid rgba(59,130,255,0.2);
+  color: #7dd3fc;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+}
+
+/* 联系作者 */
+.contact-card {
+  background: rgba(15,23,42,0.6);
+  border: 1px solid rgba(59,130,255,0.2);
+  border-radius: 16px;
+  padding: 32px;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.contact-card p { color: #94a3b8; font-size: 14px; margin-bottom: 20px; }
+
+.contact-btn {
+  background: rgba(59,130,255,0.15);
+  border: 1px solid rgba(59,130,255,0.35);
+  color: #93c5fd;
+  padding: 12px 32px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: all 0.3s;
+}
+
+.contact-btn:hover { background: rgba(59,130,255,0.3); color: #fff; }
+
+/* 页脚 */
+footer {
+  text-align: center;
+  padding: 30px 0;
+  color: #475569;
+  font-size: 13px;
+  border-top: 1px solid rgba(59,130,255,0.08);
+}
+
+/* 弹窗 */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-overlay.active { display: flex; }
+
+.modal {
+  background: linear-gradient(135deg, rgba(15,23,42,0.95), rgba(30,58,138,0.9));
+  border: 1px solid rgba(59,130,255,0.3);
+  border-radius: 20px;
+  padding: 40px;
+  text-align: center;
+  max-width: 380px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(59,130,255,0.1);
+  animation: modalIn 0.3s ease;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.9) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal h3 { color: #e2e8f0; font-size: 18px; margin-bottom: 20px; }
+
+.qq-number {
+  background: rgba(59,130,255,0.1);
+  border: 2px solid rgba(59,130,255,0.3);
+  border-radius: 12px;
+  padding: 16px 24px;
+  font-size: 36px;
+  font-weight: 900;
+  color: #4fd8ff;
+  cursor: pointer;
+  margin-bottom: 12px;
+  transition: all 0.3s;
+  letter-spacing: 2px;
+  user-select: all;
+}
+
+.qq-number:hover { border-color: rgba(79,216,255,0.6); background: rgba(59,130,255,0.15); }
+.qq-number.copied { border-color: #22c55e; background: rgba(34,197,94,0.1); color: #4ade80; }
+
+.modal-hint { color: #64748b; font-size: 13px; margin-bottom: 20px; }
+
+.modal-copy-btn {
+  background: linear-gradient(135deg, #3b82ff, #4fd8ff);
+  color: #fff;
+  border: none;
+  padding: 10px 28px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.modal-copy-btn:hover { transform: translateY(-1px); }
+
+.modal-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  background: none; border: none;
+  color: #64748b; font-size: 24px;
+  cursor: pointer;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 30px; left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: rgba(34,197,94,0.9);
+  color: #fff;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  z-index: 2000;
+  transition: transform 0.3s;
+  pointer-events: none;
+}
+
+.toast.show { transform: translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
-<div class="bg"></div><div class="grid"></div><div class="scan"></div>
 
+<!-- 导航 -->
 <nav>
-  <div class="nav-in">
-    <div class="logo"><span class="cube">◈</span>CYF的<em>CPVP</em>材质包</div>
-    <button class="nav-btn" id="navContact">联系作者</button>
+  <div class="logo">
+    <span class="logo-icon">C</span>
+    <span class="logo-text">CYF的CPVP材质包</span>
   </div>
+  <button class="nav-contact" onclick="openModal()">联系作者</button>
 </nav>
 
-<header>
-  <div class="wrap">
-    <span class="eyebrow">Minecraft Java Edition</span>
-    <h1>CYF的<br><span class="g">CPVP材质包</span>下载站</h1>
-    <p class="sub"><b style="color:#4fd8ff;font-weight:800">适配 Minecraft 26.2 - 1.21.x</b> 全版本区间。专为 CPVP 打造的低干扰材质包。干净的模型、清晰的描边、稳定的帧率——让你只看得见对手。</p>
+<!-- 主内容 -->
+<div class="container">
+
+  <!-- 首屏 -->
+  <div class="hero">
+    <span class="hero-tag">🎮 Minecraft 资源包</span>
+    <h1>CYF的<br><span class="gradient">CPVP材质包</span>下载站</h1>
+    <p class="hero-desc">
+      适配 <strong>Minecraft 26.2 - 1.21.x</strong> 的一款水晶PVP材质包，它拥有：<strong>小图腾、侧盾牌、缩小物品、弓弩蓄力颜色</strong>。妈妈再也不怕因图腾太大而直接被对手秒杀 🛡️
+    </p>
     <div class="tags">
-      <span class="tag">适配 <b>26.2 - 1.21.x</b></span>
-      <span class="tag">分辨率 <b>16x</b></span>
-      <span class="tag">体积 <b>约 2.4 MB</b></span>
-      <span class="tag">类型 <b>PVP / 低火把</b></span>
-      <span class="tag">版本区间 <b>15 - 69</b></span>
+      <span class="tag">适配 26.2 - 1.21.x</span>
+      <span class="tag">16x</span>
+      <span class="tag">CPVP</span>
+      <span class="tag">版本区间 15 - 69</span>
     </div>
   </div>
-</header>
 
-<main class="wrap">
-  <div class="card panel">
-    <div class="dl-head">
-      <div class="icon">📦</div>
-      <div>
-        <h2>下载材质包</h2>
-        <span>CYF's CPVP Pack.zip</span>
-      </div>
-    </div>
-    <button class="btn" id="dlBtn">⬇ 下载材质包</button>
-    <p class="hint"><b>说明：</b>内置示例包，点击即可直接下载 <b>CYF's CPVP Pack.zip</b>；把你的 assets 塞进去就是正式包。</p>
+  <!-- 下载 -->
+  <div class="download-card">
+    <div class="file-icon">📦</div>
+    <div class="file-name">CYF's CPVP Pack.zip</div>
+    <a href="CYF's%20CPVP%20Pack.zip" class="download-btn" id="downloadBtn" download>⬇ 下载材质包</a>
   </div>
 
-  <section id="install">
-    <div class="sec-title">
-      <span class="eyebrow">Installation</span>
-      <h2>安装方法</h2>
-      <p>覆盖 <b style="color:#9fd6ff">26.2 - 1.21.x</b> · 四步完成，无需任何加载器</p>
+  <!-- 安装方法 -->
+  <div class="section-title">安装方法</div>
+  <div class="steps">
+    <div class="step">
+      <span class="step-num">1</span>
+      <p><strong>下载材质包</strong> — 点击上方按钮下载 <code>CYF's CPVP Pack.zip</code></p>
     </div>
-    <div class="steps">
-      <div class="card step"><div class="num">1</div><div><h3>下载压缩包</h3><p>点击上方「下载材质包」，得到 <code>CYF's CPVP Pack.zip</code>，<b>不要解压</b>。</p></div></div>
-      <div class="card step"><div class="num">2</div><div><h3>打开资源包目录</h3><p>游戏内 <code>选项 → 资源包 → 打开资源包文件夹</code>。</p></div></div>
-      <div class="card step"><div class="num">3</div><div><h3>放入并重启游戏</h3><p>把 zip 直接拖进该文件夹，回到游戏点 <code>F5</code> 刷新列表。</p></div></div>
-      <div class="card step"><div class="num">4</div><div><h3>移到最右侧启用</h3><p>选中材质包点 <code>→</code> 移到右侧「已选中的资源包」，确保它在最上方。若显示「不兼容」，说明你的版本不在 <code>26.2 - 1.21.x</code> 区间内。</p></div></div>
+    <div class="step">
+      <span class="step-num">2</span>
+      <p><strong>打开资源包文件夹</strong> — 启动游戏，进入「选项」→「资源包」→「打开资源包文件夹」</p>
     </div>
-  </section>
+    <div class="step">
+      <span class="step-num">3</span>
+      <p><strong>放入材质包</strong> — 将下载的 zip 文件直接拖入资源包文件夹（<strong>不要解压</strong>）</p>
+    </div>
+    <div class="step">
+      <span class="step-num">4</span>
+      <p><strong>启用</strong> — 回到游戏，将材质包从左侧移到右侧即可。显示「不兼容」说明你的版本不在 26.2 - 1.21.x 区间内</p>
+    </div>
+  </div>
 
-  <section id="contact" style="padding-top:0">
-    <div class="card contact">
-      <span class="eyebrow">Get in touch</span>
-      <h2 style="margin-top:14px">联系作者</h2>
-      <p>反馈 Bug、建议新模型、想要定制配色，或者只是想找人打两把——直接加 QQ 就行，看到都会回。</p>
-      <div class="ways">
-        <div class="way"><div>Author</div><strong>CYF</strong><p>材质包制作者 · 适配 26.2 - 1.21.x</p></div>
-        <div class="way"><div>QQ</div><strong>1010565886</strong><p>加好友请备注「材质包」</p></div>
-        <div class="way"><div>Response</div><strong>通常当天回复</strong><p>24h 内未回可再戳一次</p></div>
-      </div>
-      <button class="author-btn" id="contactBtn">💬 联系作者</button>
-    </div>
-  </section>
-</main>
+  <!-- 联系作者 -->
+  <div class="section-title">联系作者</div>
+  <div class="contact-card">
+    <p>有问题、建议、或者想定制材质包？随时联系我</p>
+    <button class="contact-btn" onclick="openModal()">💬 联系作者</button>
+  </div>
 
+</div>
+
+<!-- 页脚 -->
 <footer>
-  <div class="wrap">© 2026 <b>CYF</b> · CYF的CPVP材质包下载站 · 适配 26.2 - 1.21.x · 仅供个人学习与娱乐使用，请勿二次分发</div>
+  © 2024 CYF's CPVP Pack · 适配 Minecraft 26.2 - 1.21.x
 </footer>
 
 <!-- 弹窗 -->
-<div class="mask" id="mask" role="dialog" aria-modal="true">
-  <div class="modal" id="modal">
-    <button class="x" id="closeBtn" aria-label="关闭">✕</button>
-    <div class="avatar">C</div>
-    <h3>联系作者 CYF</h3>
-    <p class="tip">点击下方号码即可复制到剪贴板</p>
-    <div class="qbox" id="qbox" tabindex="0" role="button">
-      <div class="qnum" id="qnum">1010565886</div>
-      <div class="copy-hint" id="copyHint">📋 点击复制 QQ 号</div>
-    </div>
-    <button class="mbtn" id="copyBtn">复制 QQ 号</button>
+<div class="modal-overlay" id="modal" onclick="closeModalOutside(event)">
+  <div class="modal" style="position:relative;">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h3>📧 联系作者</h3>
+    <div class="qq-number" id="qqNum" onclick="copyQQ()">1010565886</div>
+    <p class="modal-hint">点击号码即可复制</p>
+    <button class="modal-copy-btn" onclick="copyQQ()">复制 QQ 号</button>
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<!-- Toast -->
+<div class="toast" id="toast">✓ 已复制到剪贴板</div>
 
 <script>
-/* ============ 下载（MATERIAL PACK 已内嵌，零外部依赖） ============ */
-const PACK_NAME = "CYF's CPVP Pack.zip";
-const PACK_FILES = {
-"pack.mcmeta": b64d("eyJwYWNrIjp7InBhY2tfZm9ybWF0IjozNCwic3VwcG9ydGVkX2Zvcm1hdHMiOnsibWluX2luY2x1c2l2ZSI6MTUsIm1heF9pbmNsdXNpdmUiOjY5fSwiZGVzY3JpcHRpb24iOiLCp2FDWUYncyBDUFZQIFBhY2sgwqc3YnkgQ1lGXG7CpznpgILphY0gMjYuMiAtIDEuMjEueCDCpzfCtyDCp2JRUSAxMDEwNTY1ODg2In19"),
-"使用说明.txt": b64d("Q1lGJ3MgQ1BWUCBQYWNrDQrkvZzogIXvvJpDWUbvvIhRUSAxMDEwNTY1ODg277yJDQrpgILphY3niYjmnKzvvJpNaW5lY3JhZnQgSmF2YSBFZGl0aW9uIDI2LjIgLSAxLjIxLngNCg0K44CQ5a6J6KOF44CR5oqK5pysIHppcCDmlbTkuKrmlL7ov5sgLm1pbmVjcmFmdC9yZXNvdXJjZXBhY2tz77yMDQrmuLjmiI/lhoUg6YCJ6aG5IOKGkiDotYTmupDljIUg5Yi35paw5ZCO56e75Yiw5pyA5Y+z5L6n5ZCv55So77yM5peg6ZyA6Kej5Y6L44CCDQoNCuOAkOeJiOacrOivtOaYjuOAkXBhY2subWNtZXRhIOW3sueUqCBzdXBwb3J0ZWRfZm9ybWF0cyDlo7DmmI4NCm1pbl9pbmNsdXNpdmUgMTUgLyBtYXhfaW5jbHVzaXZlIDY577yM6KaG55uWIDEuMjEueCDliLAgMjYuMiDlhajljLrpl7TvvIwNCuWMuumXtOWGheS7u+aEj+eJiOacrOmDveS4jeS8muWGjeaPkOekuuOAjOi1hOa6kOWMheeJiOacrOi/h+aXp+OAjeOAgg0KDQrov5nmmK/nvZHpobXlhoXnva7nmoTnpLrkvovljIXjgILopoHmjaLmiJDkvaDnmoTmraPlvI/ljIXvvIzmioogYXNzZXRzLyDmjInlkIzlkI3nu5PmnoQNCuWKoOi/myB6aXDvvIzmlofku7blkI3kv53mjIEgQ1lGJ3MgQ1BWUCBQYWNrLnppcCDljbPlj6/jgIINCg=="),
-"assets/minecraft/textures/splashes.txt": b64d("Q1lGJ3MgQ1BWUCBQYWNrIQ0K6YCC6YWNIDI2LjIgLSAxLjIxLngNCkdMSEYhDQpNYWRlIGJ5IENZRg0KQWRkIFFRIDEwMTA1NjU4ODYNCg=="),
-"pack.png": b64d("iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA2UlEQVR42mPwv/H/PyWYAURw8Mv+5xJW/c8jrvufT9r0P7+87X9BZdf/wuq+/0W1Q/+LG8T+lzBJ/S9lkftfxqb0v5xD7X8FlzaEAeRoVvToQxhAjmZln2kIA/BpBgFsmlUD5iEMwGczCGDTrB6yDGEAPmeDADbNmpHrEAbg8zMIYNOsFbsNYQA2Z2MDyJp1EvchDMAX2iCAbjNIs17qMYQB+KIKm80gzQaZ5xAG4NIMshkEsGk2yr2GMACXZlw2gzQbF95DGECOZtPSZwgDyNFsXvkOYQAlGAD24E09Pxnw9AAAAABJRU5ErkJggg==")
-};
-function b64d(b){
-  const bin = atob(b), buf = new Uint8Array(bin.length);
-  for(let i=0;i<bin.length;i++) buf[i]=bin.charCodeAt(i);
-  return buf;
+// 弹窗
+function openModal() {
+  document.getElementById('modal').classList.add('active');
 }
-function saveBlob(blob, filename){
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url; a.download = filename; a.rel='noopener';
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url), 4000);
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('active');
+  document.getElementById('qqNum').classList.remove('copied');
+  document.getElementById('qqNum').textContent = '1010565886';
 }
-function crc32(buf){
-  let c, crc = 0xffffffff;
-  for(let i=0;i<buf.length;i++){
-    c = (crc ^ buf[i]) & 0xff;
-    for(let k=0;k<8;k++) c = (c & 1) ? ((c>>>1) ^ 0xedb88320) : (c>>>1);
-    crc = (crc>>>8) ^ c;
+
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('modal')) closeModal();
+}
+
+// 复制QQ
+function copyQQ() {
+  const qq = '1010565886';
+  const qqEl = document.getElementById('qqNum');
+  
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(qq).then(() => showCopied(qqEl));
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = qq;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showCopied(qqEl);
   }
-  return (crc ^ 0xffffffff)>>>0;
 }
-/* 零依赖 ZIP 打包（store 模式，Windows/macOS/Java 均可直接解压） */
-function buildZip(files){
-  const enc = new TextEncoder();
-  const names = Object.keys(files);
-  const parts = [], central = [];
-  let offset = 0;
-  const u16 = n => [n&255,(n>>8)&255];
-  const u32 = n => [n&255,(n>>8)&255,(n>>16)&255,(n>>>24)&255];
-  const flagUtf8 = name=>/[^
+
+function showCopied(el) {
+  el.classList.add('copied');
+  el.textContent = '✓ 已复制';
+  showToast('✓ 已复制 QQ 号：1010565886');
+  setTimeout(() => { el.classList.remove('copied'); el.textContent = '1010565886'; }, 2000);
+}
+
+// Toast
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// Esc关闭
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+
+</body>
+</html>
