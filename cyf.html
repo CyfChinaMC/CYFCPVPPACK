@@ -15,8 +15,12 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-body {
+*, *::before, *::after {
   font-family: 'MinecraftFont', 'HarmonyOS Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: normal !important;
+}
+
+body {
   background: #000;
   color: #e2e8f0;
   min-height: 100vh;
@@ -24,12 +28,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* 中文标题单独保留系统字体，避免MC字体缺小写/中文 */
-.logo-text, .hero h1, .section-title, .modal h3 {
-  font-family: 'HarmonyOS Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-}
-
-/* 入场动画 */
 .hero { animation: pgIn 0.7s ease both; }
 .download-grid { animation: pgIn 0.7s ease 0.12s both; }
 .download-hint { animation: pgIn 0.7s ease 0.22s both; }
@@ -47,10 +45,10 @@ nav {
 .logo { display: flex; align-items: center; gap: 12px; }
 .logo-icon {
   width: 38px; height: 38px; background: linear-gradient(135deg, #3b82ff, #2563eb);
-  color: #fff; font-size: 20px; font-weight: 900; display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 20px; display: flex; align-items: center; justify-content: center;
   border-radius: 14px;
 }
-.logo-text { font-size: 16px; font-weight: 700; color: #fff; }
+.logo-text { font-size: 17px; color: #fff; letter-spacing: 0.5px; }
 .nav-contact {
   background: transparent; border: 1px solid rgba(59,130,255,0.4);
   color: #3b82ff; padding: 10px 22px; border-radius: 999px; cursor: pointer; font-size: 14px; transition: all 0.3s;
@@ -64,12 +62,12 @@ nav {
   display: inline-block; border: 1px solid rgba(59,130,255,0.35);
   color: #3b82ff; padding: 8px 22px; border-radius: 999px; font-size: 13px; margin-bottom: 28px;
 }
-.hero h1 { font-size: 42px; font-weight: 900; line-height: 1.3; margin-bottom: 22px; white-space: nowrap; color: #fff; letter-spacing: -0.5px; }
+.hero h1 { font-size: 40px; line-height: 1.35; margin-bottom: 22px; white-space: nowrap; color: #fff; letter-spacing: 1px; }
 .hero h1 .gradient {
   background: linear-gradient(135deg, #3b82ff, #93c5fd);
   -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
 }
-.hero-desc { font-size: 16px; color: #94a3b8; line-height: 1.8; max-width: 600px; margin: 0 auto 30px; }
+.hero-desc { font-size: 16px; color: #94a3b8; line-height: 1.9; max-width: 600px; margin: 0 auto 30px; }
 .hero-desc strong { color: #3b82ff; }
 .tags { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 .tag { border: 1px solid rgba(59,130,255,0.25); color: #3b82ff; padding: 6px 16px; border-radius: 999px; font-size: 13px; }
@@ -83,12 +81,12 @@ nav {
 }
 .download-card:hover {
   transform: translateY(-8px); border-color: rgba(59,130,255,0.35);
-  box-shadow: 0 20px 60px rgba(59,130,255,0.1), 0 0 0 1px rgba(59,130,255,0.05);
+  box-shadow: 0 20px 60px rgba(59,130,255,0.1);
 }
 .file-icon {
   width: 64px; height: 64px; margin: 0 auto 16px;
   display: flex; align-items: center; justify-content: center;
-  border-radius: 20px; font-size: 28px; font-weight: 900; color: #fff;
+  border-radius: 20px; font-size: 30px; color: #fff;
   transition: transform 0.4s cubic-bezier(0.25,0.8,0.25,1);
 }
 .cpvp-icon { background: linear-gradient(135deg, #3b82ff, #2563eb); }
@@ -96,11 +94,11 @@ nav {
 .download-card:hover .file-icon { transform: scale(1.12); }
 .download-card .file-name { font-size: 14px; color: #64748b; margin-bottom: 10px; transition: color 0.3s; }
 .download-card:hover .file-name { color: #e2e8f0; }
-.pack-desc { font-size: 13px; color: #3b82ff; margin-bottom: 24px; line-height: 1.7; flex: 1; }
+.pack-desc { font-size: 13px; color: #3b82ff; margin-bottom: 24px; line-height: 1.8; flex: 1; }
 
 .download-btn {
   display: block; width: 100%; max-width: 240px; margin: 0 auto;
-  background: linear-gradient(135deg, #3b82ff, #2563eb); color: #fff; font-size: 15px; font-weight: 700;
+  background: linear-gradient(135deg, #3b82ff, #2563eb); color: #fff; font-size: 15px;
   padding: 14px 28px; border-radius: 16px; border: none; cursor: pointer; text-decoration: none; transition: all 0.3s;
 }
 .download-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(59,130,255,0.35); }
@@ -110,8 +108,8 @@ nav {
 
 .download-hint { text-align: center; color: #475569; font-size: 13px; margin-bottom: 56px; }
 
-.section-title { font-size: 24px; font-weight: 800; color: #fff; margin-bottom: 28px; display: flex; align-items: center; gap: 12px; }
-.section-title::before { content: ''; width: 5px; height: 26px; background: linear-gradient(180deg, #3b82ff, #2563eb); border-radius: 999px; }
+.section-title { font-size: 23px; color: #fff; margin-bottom: 28px; display: flex; align-items: center; gap: 12px; letter-spacing: 1px; }
+.section-title::before { content: ''; width: 5px; height: 24px; background: linear-gradient(180deg, #3b82ff, #2563eb); border-radius: 999px; }
 
 .steps { display: grid; gap: 16px; margin-bottom: 56px; }
 .step {
@@ -119,9 +117,9 @@ nav {
   padding: 22px 26px; display: flex; gap: 18px; align-items: flex-start; transition: all 0.35s ease;
 }
 .step:hover { transform: translateX(8px); border-color: rgba(59,130,255,0.25); }
-.step-num { width: 32px; height: 32px; background: rgba(59,130,255,0.12); color: #3b82ff; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; border-radius: 10px; flex-shrink: 0; margin-top: 1px; transition: all 0.3s; }
+.step-num { width: 32px; height: 32px; background: rgba(59,130,255,0.12); color: #3b82ff; font-size: 15px; display: flex; align-items: center; justify-content: center; border-radius: 10px; flex-shrink: 0; margin-top: 1px; transition: all 0.3s; }
 .step:hover .step-num { background: rgba(59,130,255,0.25); color: #fff; transform: scale(1.08); }
-.step p { font-size: 14px; color: #94a3b8; line-height: 1.7; }
+.step p { font-size: 14px; color: #94a3b8; line-height: 1.9; }
 .step p strong { color: #fff; }
 
 .contact-card {
@@ -133,18 +131,18 @@ nav {
 .contact-btn { background: transparent; border: 1px solid rgba(59,130,255,0.4); color: #3b82ff; padding: 14px 36px; border-radius: 16px; cursor: pointer; font-size: 15px; transition: all 0.3s; }
 .contact-btn:hover { background: rgba(59,130,255,0.12); color: #fff; border-color: rgba(59,130,255,0.6); }
 
-footer { text-align: center; padding: 32px 0; color: #475569; font-size: 13px; border-top: 1px solid rgba(59,130,255,0.08); }
+footer { text-align: center; padding: 24px 0 32px; color: #475569; font-size: 13px; }
 
 .modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(12px); z-index: 1000; align-items: center; justify-content: center; }
 .modal-overlay.active { display: flex; }
 .modal { background: #0d0d0d; border: 1px solid rgba(59,130,255,0.2); border-radius: 32px; padding: 48px; text-align: center; max-width: 400px; width: 90%; animation: modalIn 0.35s cubic-bezier(0.25,0.8,0.25,1); position: relative; }
 @keyframes modalIn { from { opacity: 0; transform: scale(0.92) translateY(16px); } to { opacity: 1; transform: scale(1) translateY(0); } }
-.modal h3 { color: #fff; font-size: 19px; margin-bottom: 24px; }
-.qq-number { border: 2px solid rgba(59,130,255,0.25); border-radius: 16px; padding: 20px 28px; font-size: 36px; font-weight: 900; color: #3b82ff; cursor: pointer; margin-bottom: 14px; transition: all 0.3s; letter-spacing: 3px; user-select: all; }
+.modal h3 { color: #fff; font-size: 19px; margin-bottom: 24px; letter-spacing: 1px; }
+.qq-number { border: 2px solid rgba(59,130,255,0.25); border-radius: 16px; padding: 20px 28px; font-size: 34px; color: #3b82ff; cursor: pointer; margin-bottom: 14px; transition: all 0.3s; letter-spacing: 3px; user-select: all; }
 .qq-number:hover { border-color: rgba(59,130,255,0.5); background: rgba(59,130,255,0.05); }
 .qq-number.copied { border-color: #22c55e; color: #4ade80; }
 .modal-hint { color: #475569; font-size: 13px; margin-bottom: 24px; }
-.modal-copy-btn { background: linear-gradient(135deg, #3b82ff, #2563eb); color: #fff; border: none; padding: 12px 32px; border-radius: 16px; cursor: pointer; font-size: 14px; font-weight: 600; transition: all 0.3s; }
+.modal-copy-btn { background: linear-gradient(135deg, #3b82ff, #2563eb); color: #fff; border: none; padding: 12px 32px; border-radius: 16px; cursor: pointer; font-size: 15px; transition: all 0.3s; }
 .modal-close { position: absolute; top: 20px; right: 20px; background: none; border: none; color: #475569; font-size: 26px; cursor: pointer; }
 
 .toast { position: fixed; bottom: 36px; left: 50%; transform: translateX(-50%) translateY(100px); background: #22c55e; color: #fff; padding: 12px 28px; border-radius: 999px; font-size: 14px; z-index: 2000; transition: transform 0.35s; pointer-events: none; }
@@ -212,7 +210,7 @@ footer { text-align: center; padding: 32px 0; color: #475569; font-size: 13px; b
   </div>
 </div>
 
-<footer>© Minecraft CYF Studios · 适配 Minecraft 26.2 - 1.21.x</footer>
+<footer>©Minecraft CYF Studios</footer>
 
 <div class="modal-overlay" id="modal" onclick="closeModalOutside(event)">
   <div class="modal">
