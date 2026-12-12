@@ -21,7 +21,6 @@
 }
 
 body {
-  /* 动态淡蓝色渐变背景 */
   background: linear-gradient(135deg, #dbeafe, #bfdbfe, #e0f2fe, #bae6fd);
   background-size: 400% 400%;
   animation: gradientFlow 12s ease infinite;
@@ -159,7 +158,17 @@ footer { text-align: center; padding: 24px 0 32px; color: #64748b; font-size: 13
 .qq-number.copied { border-color: #22c55e; color: #16a34a; }
 .modal-hint { color: #64748b; font-size: 13px; margin-bottom: 24px; }
 .modal-copy-btn { background: linear-gradient(135deg, #3b82ff, #2563eb); color: #fff; border: none; padding: 12px 32px; border-radius: 16px; cursor: pointer; font-size: 15px; transition: all 0.3s; }
-.modal-close { position: absolute; top: 20px; right: 20px; background: none; border: none; color: #94a3b8; font-size: 26px; cursor: pointer; }
+/* 关闭按钮：纯字母X，继承MinecraftFont，不覆盖font-family */
+.modal-close {
+  position: absolute; top: 16px; right: 16px;
+  background: none; border: none;
+  color: #94a3b8; font-size: 22px;
+  cursor: pointer; line-height: 1;
+  padding: 4px; margin: 0;
+  width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+}
+.modal-close:hover { color: #1e293b; }
 
 .toast { position: fixed; bottom: 36px; left: 50%; transform: translateX(-50%) translateY(100px); background: #22c55e; color: #fff; padding: 12px 28px; border-radius: 999px; font-size: 14px; z-index: 2000; transition: transform 0.35s; pointer-events: none; }
 .toast.show { transform: translateX(-50%) translateY(0); }
@@ -237,7 +246,7 @@ footer { text-align: center; padding: 24px 0 32px; color: #64748b; font-size: 13
 
 <div class="modal-overlay" id="modal" onclick="closeModalOutside(event)">
   <div class="modal">
-    <button class="modal-close" onclick="closeModal()">×</button>
+    <button class="modal-close" onclick="closeModal()">X</button>
     <h3>联系作者</h3>
     <div class="qq-number" id="qqNum" onclick="copyQQ()">1010565886</div>
     <p class="modal-hint">点击号码即可复制</p>
