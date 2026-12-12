@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CYF的材质包下载站</title>
+<title>CYF Texture Pack</title>
 <style>
 @font-face {
   font-family: 'MinecraftFont';
@@ -16,7 +16,7 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 *, *::before, *::after {
-  font-family: 'MinecraftFont', 'HarmonyOS Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: 'MinecraftFont', sans-serif;
   font-weight: normal !important;
 }
 
@@ -158,7 +158,6 @@ footer { text-align: center; padding: 24px 0 32px; color: #64748b; font-size: 13
 .qq-number.copied { border-color: #22c55e; color: #16a34a; }
 .modal-hint { color: #64748b; font-size: 13px; margin-bottom: 24px; }
 .modal-copy-btn { background: linear-gradient(135deg, #3b82ff, #2563eb); color: #fff; border: none; padding: 12px 32px; border-radius: 16px; cursor: pointer; font-size: 15px; transition: all 0.3s; }
-/* 关闭按钮：纯字母X，继承MinecraftFont，不覆盖font-family */
 .modal-close {
   position: absolute; top: 16px; right: 16px;
   background: none; border: none;
@@ -179,25 +178,25 @@ footer { text-align: center; padding: 24px 0 32px; color: #64748b; font-size: 13
 <nav>
   <div class="logo">
     <span class="logo-icon">C</span>
-    <span class="logo-text">CYF的材质包下载站</span>
+    <span class="logo-text">CYF Texture Pack</span>
   </div>
-  <button class="nav-contact" onclick="openModal()">联系作者</button>
+  <button class="nav-contact" onclick="openModal()">Contact</button>
 </nav>
 
 <div class="container">
   <div class="hero">
-    <span class="hero-tag">Minecraft 资源包</span>
-    <h1>CYF的<span class="gradient">材质包下载站</span></h1>
+    <span class="hero-tag">Minecraft Resource Pack</span>
+    <h1>CYF <span class="gradient">Texture Pack</span></h1>
     <p class="hero-desc">
-      适配 <strong>Minecraft 26.2 - 1.21.x</strong> 的材质包合集，包含 CPVP、SMP 与 BedWars 三个版本，满足不同玩法需求
+      Compatible with <strong>Minecraft 26.2 - 1.21.x</strong>. Includes CPVP, SMP and BedWars editions for different playstyles.
     </p>
     <div class="tags">
-      <span class="tag">适配 26.2 - 1.21.x</span>
+      <span class="tag">26.2 - 1.21.x</span>
       <span class="tag">16x</span>
       <span class="tag">CPVP</span>
       <span class="tag">SMP</span>
       <span class="tag">BedWars</span>
-      <span class="tag">版本区间 15 - 69</span>
+      <span class="tag">Version 15 - 69</span>
     </div>
   </div>
 
@@ -205,39 +204,39 @@ footer { text-align: center; padding: 24px 0 32px; color: #64748b; font-size: 13
     <div class="download-card">
       <div class="file-icon cpvp-icon">C</div>
       <div class="file-name">CYF's CPVP Pack.zip</div>
-      <div class="pack-desc">小图腾、侧盾牌、缩小物品、弓弩蓄力颜色<br>妈妈再也不怕因图腾太大而直接被对手秒杀</div>
-      <a href="CYF's%20CPVP%20Pack.zip" class="download-btn" download>下载 CPVP 包</a>
+      <div class="pack-desc">Small totem, side shield, smaller items, colored bow charge bar.<br>No more dying because the totem is too big!</div>
+      <a href="CYF's%20CPVP%20Pack.zip" class="download-btn" download>Download CPVP</a>
     </div>
     <div class="download-card">
       <div class="file-icon smp-icon">S</div>
       <div class="file-name">CYF's SMP Pack.zip</div>
-      <div class="pack-desc">本材质包按照 UnstableSMP 成员的材质包更改</div>
-      <a href="CYF's%20SMP%20Pack.zip" class="download-btn smp-btn" download>下载 SMP 包</a>
+      <div class="pack-desc">Based on UnstableSMP members' texture edits</div>
+      <a href="CYF's%20SMP%20Pack.zip" class="download-btn smp-btn" download>Download SMP</a>
     </div>
     <div class="download-card">
       <div class="file-icon bedwars-icon">B</div>
       <div class="file-name">CYF's BedWars Pack.zip</div>
-      <div class="pack-desc">本材质包起床战争专用</div>
-      <a href="CYF's%20BedWars%20Pack.zip" class="download-btn bedwars-btn" download>下载 BedWars 包</a>
+      <div class="pack-desc">Designed specifically for BedWars</div>
+      <a href="CYF's%20BedWars%20Pack.zip" class="download-btn bedwars-btn" download>Download BedWars</a>
     </div>
   </div>
-  <p class="download-hint">三个包二选一启用，不要同时放入资源包文件夹</p>
+  <p class="download-hint">Pick ONE pack only. Do NOT put all three in resourcepacks folder at the same time.</p>
 
   <div class="steps-section">
-    <div class="section-title">安装方法</div>
+    <div class="section-title">Installation</div>
     <div class="steps">
-      <div class="step"><span class="step-num">1</span><p><strong>下载材质包</strong> — 点击上方按钮下载对应 zip 文件</p></div>
-      <div class="step"><span class="step-num">2</span><p><strong>打开资源包文件夹</strong> — 启动游戏，进入「选项」→「资源包」→「打开资源包文件夹」</p></div>
-      <div class="step"><span class="step-num">3</span><p><strong>放入材质包</strong> — 将下载的 zip 文件直接拖入（<strong>不要解压</strong>）</p></div>
-      <div class="step"><span class="step-num">4</span><p><strong>启用</strong> — 回到游戏，将材质包从左侧移到右侧即可</p></div>
+      <div class="step"><span class="step-num">1</span><p><strong>Download</strong> — Click the button above to download the zip file</p></div>
+      <div class="step"><span class="step-num">2</span><p><strong>Open resourcepacks folder</strong> — Launch the game, go to Options → Resource Packs → Open Pack Folder</p></div>
+      <div class="step"><span class="step-num">3</span><p><strong>Drop the file</strong> — Drag the zip file in (<strong>do NOT unzip</strong>)</p></div>
+      <div class="step"><span class="step-num">4</span><p><strong>Activate</strong> — Move the pack from left to right in-game</p></div>
     </div>
   </div>
 
   <div class="contact-section">
-    <div class="section-title">联系作者</div>
+    <div class="section-title">Contact</div>
     <div class="contact-card">
-      <p>有问题、建议、或者想定制材质包？随时联系我</p>
-      <button class="contact-btn" onclick="openModal()">联系作者</button>
+      <p>Questions, suggestions, or want a custom pack? Hit me up.</p>
+      <button class="contact-btn" onclick="openModal()">Contact</button>
     </div>
   </div>
 </div>
@@ -247,10 +246,10 @@ footer { text-align: center; padding: 24px 0 32px; color: #64748b; font-size: 13
 <div class="modal-overlay" id="modal" onclick="closeModalOutside(event)">
   <div class="modal">
     <button class="modal-close" onclick="closeModal()">X</button>
-    <h3>联系作者</h3>
+    <h3>Contact</h3>
     <div class="qq-number" id="qqNum" onclick="copyQQ()">1010565886</div>
-    <p class="modal-hint">点击号码即可复制</p>
-    <button class="modal-copy-btn" onclick="copyQQ()">复制 QQ 号</button>
+    <p class="modal-hint">Click to copy</p>
+    <button class="modal-copy-btn" onclick="copyQQ()">Copy QQ</button>
   </div>
 </div>
 
@@ -260,8 +259,8 @@ footer { text-align: center; padding: 24px 0 32px; color: #64748b; font-size: 13
 document.querySelectorAll('.download-btn').forEach(function(btn) {
   btn.addEventListener('click', function() {
     var original = this.textContent;
-    this.classList.add('success'); this.textContent = '✓ 已开始下载';
-    showToast('开始下载：' + original.replace('下载 ', ''));
+    this.classList.add('success'); this.textContent = 'Downloading...';
+    showToast('Download started: ' + original.replace('Download ', ''));
     setTimeout(function() { btn.classList.remove('success'); btn.textContent = original; }, 2500);
   });
 });
@@ -277,8 +276,8 @@ function copyQQ() {
   else { var ta = document.createElement('textarea'); ta.value = qq; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); showCopied(el); }
 }
 function showCopied(el) {
-  el.classList.add('copied'); el.textContent = '✓ 已复制';
-  showToast('✓ 已复制 QQ 号：1010565886');
+  el.classList.add('copied'); el.textContent = 'Copied!';
+  showToast('Copied QQ: 1010565886');
   setTimeout(function() { el.classList.remove('copied'); el.textContent = '1010565886'; }, 2000);
 }
 function showToast(msg) {
